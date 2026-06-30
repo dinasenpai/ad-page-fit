@@ -53,11 +53,7 @@ ad-page-fit/
 
 3. **Set your key**
 
-   Copy `.env.example` to `.env` in the `backend/` folder and fill it in:
-
-   ```bash
-   cp ../.env.example .env
-   ```
+   `.env` in the `backend/` folder and fill it in:
 
    ```
    GEMINI_API_KEY=your-key-here
