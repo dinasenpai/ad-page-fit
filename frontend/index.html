@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ad-page-fit</title>
+<link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">ad-page-fit</span>
+      </div>
+      <span class="brand-sub">continuity test chamber</span>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="panel-left">
+      <div class="field-group">
+        <label class="field-label" for="url-input">Test subject &mdash; landing page URL</label>
+        <input type="url" id="url-input" placeholder="https://yourpage.com/landing" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          Test subject &mdash; ad copy <span class="field-label-sub">(up to 5)</span>
+        </label>
+        <div id="ad-list"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="add-ad-btn">
+          + Add ad
+        </button>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="analyze-btn">
+        Begin test
+      </button>
+
+      <p class="hint">
+        Paste headline / body / CTA text, and/or attach a screenshot per ad.
+        Multiple ads will be sorted into angle clusters.
+      </p>
+    </section>
+
+    <section class="panel-right" id="panel-right">
+      <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true"></div>
+        <p>Chamber idle. Load a test subject and ad copy, then begin the test to view the continuity report.</p>
+      </div>
+    </section>
+  </main>
+
+  <template id="ad-entry-template">
+    <div class="ad-entry">
+      <div class="ad-entry-head">
+        <span class="ad-entry-label"></span>
+        <button type="button" class="remove-btn" aria-label="Remove ad">×</button>
+      </div>
+      <textarea class="ad-textarea" placeholder="Paste ad headline, body copy, CTA..."></textarea>
+      <div class="img-row">
+        <input type="file" class="img-input" accept="image/*" />
+        <img class="thumb" alt="Ad screenshot preview" hidden />
+      </div>
+    </div>
+  </template>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
